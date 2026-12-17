@@ -1,0 +1,304 @@
+=== MAP A TRACE ===
+intel R01 FILE (1, 8) src=DRONE age=9.9 corr=4 -> P(accurate)=0.93
+intel R02 MINE (5, 2) src=SIGINT age=35.8 corr=0 -> P(accurate)=0.25
+intel R03 CLEAR (8, 4) src=SATELLITE age=21.0 corr=1 -> P(accurate)=0.43
+intel R04 MINE (7, 8) src=SATELLITE age=1.2 corr=3 -> P(accurate)=0.91
+intel R05 CLEAR (7, 3) src=INFORMANT age=37.5 corr=2 -> P(accurate)=0.07
+intel R06 FILE (1, 8) src=DRONE age=16.8 corr=4 -> P(accurate)=0.89
+intel R07 MINE (8, 4) src=SIGINT age=12.1 corr=0 -> P(accurate)=0.53
+intel R08 CLEAR (7, 3) src=SATELLITE age=22.9 corr=0 -> P(accurate)=0.38
+intel R09 CLEAR (7, 8) src=SIGINT age=40.8 corr=3 -> P(accurate)=0.31
+intel R10 MINE (8, 4) src=SATELLITE age=22.5 corr=3 -> P(accurate)=0.78
+intel R11 MINE (6, 6) src=DRONE age=25.1 corr=4 -> P(accurate)=0.72
+intel R12 MINE (7, 8) src=SIGINT age=11.5 corr=2 -> P(accurate)=0.73
+intel R13 MINE (7, 8) src=SIGINT age=29.5 corr=2 -> P(accurate)=0.45
+intel R14 MINE (6, 6) src=DRONE age=26.6 corr=2 -> P(accurate)=0.59
+pos=(1, 1) tremor=False signal=NONE left=100 proven_mines=[]
+DECISION target=(1, 8) file_prior=0.976 | aim=(1, 2) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(1, 2) next_step_proven=True | mode=proven-safe-frontier | score=7.060
+TARGET PROOF [('FACT', ('NoTremor', (1, 1))), ('FACT', ('Adj', (1, 1), (1, 2))), ('RULE', ((('NoTremor', '?c'), ('Adj', '?c', '?n')), ('Safe', '?n')), ('Safe', (1, 2)))]
+NEXT-STEP PROOF [('FACT', ('NoTremor', (1, 1))), ('FACT', ('Adj', (1, 1), (1, 2))), ('RULE', ((('NoTremor', '?c'), ('Adj', '?c', '?n')), ('Safe', '?n')), ('Safe', (1, 2)))]
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=False
+pos=(1, 2) tremor=False signal=NONE left=99 proven_mines=[]
+DECISION target=(1, 8) file_prior=0.976 | aim=(1, 3) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(1, 3) next_step_proven=True | mode=proven-safe-frontier | score=6.050
+TARGET PROOF [('FACT', ('Safe', (1, 3)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (1, 3)))]
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=False
+pos=(1, 3) tremor=False signal=NONE left=98 proven_mines=[]
+DECISION target=(1, 8) file_prior=0.976 | aim=(1, 4) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(1, 4) next_step_proven=True | mode=proven-safe-frontier | score=5.040
+TARGET PROOF [('FACT', ('Safe', (1, 4)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (1, 4)))]
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=False
+pos=(1, 4) tremor=False signal=NONE left=97 proven_mines=[]
+DECISION target=(1, 8) file_prior=0.976 | aim=(1, 5) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(1, 5) next_step_proven=True | mode=proven-safe-frontier | score=4.030
+TARGET PROOF [('FACT', ('Safe', (1, 5)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (1, 5)))]
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=False
+pos=(1, 5) tremor=False signal=NONE left=96 proven_mines=[]
+DECISION target=(1, 8) file_prior=0.976 | aim=(1, 6) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(1, 6) next_step_proven=True | mode=proven-safe-frontier | score=3.020
+TARGET PROOF [('FACT', ('Safe', (1, 6)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (1, 6)))]
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=False
+pos=(1, 6) tremor=False signal=WEAK left=95 proven_mines=[]
+DECISION target=(1, 8) file_prior=0.976 | aim=(1, 7) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(1, 7) next_step_proven=True | mode=proven-safe-frontier | score=2.010
+TARGET PROOF [('FACT', ('Safe', (1, 7)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (1, 7)))]
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=False
+pos=(1, 7) tremor=False signal=STRONG left=94 proven_mines=[]
+DECISION target=(1, 8) file_prior=0.976 | aim=(1, 8) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(1, 8) next_step_proven=True | mode=proven-safe-frontier | score=1.000
+TARGET PROOF [('FACT', ('Safe', (1, 8)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (1, 8)))]
+ACTION ('MOVE', 'E')
+   result=FOUND_FILE alive=True has_file=True
+pos=(1, 8) tremor=False signal=NONE left=93 proven_mines=[]
+returning home over visited cells, 7 steps
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=True
+pos=(1, 7) tremor=False signal=NONE left=92 proven_mines=[]
+returning home over visited cells, 6 steps
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=True
+pos=(1, 6) tremor=False signal=NONE left=91 proven_mines=[]
+returning home over visited cells, 5 steps
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=True
+pos=(1, 5) tremor=False signal=NONE left=90 proven_mines=[]
+returning home over visited cells, 4 steps
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=True
+pos=(1, 4) tremor=False signal=NONE left=89 proven_mines=[]
+returning home over visited cells, 3 steps
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=True
+pos=(1, 3) tremor=False signal=NONE left=88 proven_mines=[]
+returning home over visited cells, 2 steps
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=True
+pos=(1, 2) tremor=False signal=NONE left=87 proven_mines=[]
+returning home over visited cells, 1 steps
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=True
+pos=(1, 1) tremor=False signal=NONE left=86 proven_mines=[]
+at MP with file -> EXTRACT
+ACTION ('EXTRACT',)
+   result=EXTRACTED alive=True has_file=True
+SUMMARY {'map': 'map_A', 'file_extracted': True, 'agent_alive': True, 'actions_used': 15, 'actions_left': 85}
+
+=== MAP B TRACE ===
+intel R01 FILE (8, 1) src=SATELLITE age=15.0 corr=1 -> P(accurate)=0.69
+intel R02 CLEAR (7, 7) src=DRONE age=40.2 corr=2 -> P(accurate)=0.40
+intel R03 CLEAR (1, 6) src=SATELLITE age=15.9 corr=2 -> P(accurate)=0.45
+intel R04 CLEAR (5, 2) src=INFORMANT age=19.4 corr=3 -> P(accurate)=0.15
+intel R05 CLEAR (4, 6) src=SIGINT age=3.2 corr=4 -> P(accurate)=0.57
+intel R06 FILE (8, 1) src=SATELLITE age=3.4 corr=3 -> P(accurate)=0.94
+intel R07 CLEAR (4, 6) src=SIGINT age=17.0 corr=0 -> P(accurate)=0.08
+intel R08 MINE (8, 4) src=DRONE age=15.7 corr=2 -> P(accurate)=0.87
+intel R09 MINE (5, 2) src=DRONE age=21.8 corr=1 -> P(accurate)=0.52
+intel R10 FILE (8, 1) src=SIGINT age=36.1 corr=3 -> P(accurate)=0.41
+intel R11 MINE (4, 6) src=SATELLITE age=5.6 corr=0 -> P(accurate)=0.81
+intel R12 FILE (2, 5) src=INFORMANT age=27.6 corr=4 -> P(accurate)=0.31
+intel R13 FILE (3, 1) src=SIGINT age=32.4 corr=4 -> P(accurate)=0.40
+intel R14 FILE (4, 7) src=INFORMANT age=3.0 corr=0 -> P(accurate)=0.29
+pos=(1, 1) tremor=False signal=NONE left=100 proven_mines=[]
+DECISION target=(8, 1) file_prior=0.901 | aim=(2, 1) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(2, 1) next_step_proven=True | mode=proven-safe-frontier | score=7.060
+TARGET PROOF [('FACT', ('NoTremor', (1, 1))), ('FACT', ('Adj', (1, 1), (2, 1))), ('RULE', ((('NoTremor', '?c'), ('Adj', '?c', '?n')), ('Safe', '?n')), ('Safe', (2, 1)))]
+NEXT-STEP PROOF [('FACT', ('NoTremor', (1, 1))), ('FACT', ('Adj', (1, 1), (2, 1))), ('RULE', ((('NoTremor', '?c'), ('Adj', '?c', '?n')), ('Safe', '?n')), ('Safe', (2, 1)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(2, 1) tremor=False signal=NONE left=99 proven_mines=[]
+DECISION target=(8, 1) file_prior=0.901 | aim=(3, 1) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(3, 1) next_step_proven=True | mode=proven-safe-frontier | score=6.050
+TARGET PROOF [('FACT', ('Safe', (3, 1)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (3, 1)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(3, 1) tremor=False signal=NONE left=98 proven_mines=[]
+DECISION target=(8, 1) file_prior=0.901 | aim=(4, 1) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(4, 1) next_step_proven=True | mode=proven-safe-frontier | score=5.040
+TARGET PROOF [('FACT', ('Safe', (4, 1)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (4, 1)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(4, 1) tremor=False signal=NONE left=97 proven_mines=[]
+DECISION target=(8, 1) file_prior=0.901 | aim=(5, 1) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(5, 1) next_step_proven=True | mode=proven-safe-frontier | score=4.030
+TARGET PROOF [('FACT', ('Safe', (5, 1)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (5, 1)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(5, 1) tremor=True signal=NONE left=96 proven_mines=[]
+DECISION target=(8, 1) file_prior=0.901 | aim=(4, 2) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(4, 1) next_step_proven=True | mode=proven-safe-frontier | score=7.050
+TARGET PROOF [('FACT', ('Safe', (4, 2)))]
+NEXT-STEP PROOF [('FACT', ('Visited', (4, 1))), ('RULE', ((('Visited', '?c'),), ('Safe', '?c')), ('Safe', (4, 1)))]
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=False
+pos=(4, 1) tremor=False signal=NONE left=95 proven_mines=[]
+DECISION target=(8, 1) file_prior=0.901 | aim=(4, 2) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(4, 2) next_step_proven=True | mode=proven-safe-frontier | score=6.050
+TARGET PROOF [('FACT', ('Safe', (4, 2)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (4, 2)))]
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=False
+pos=(4, 2) tremor=True signal=NONE left=94 proven_mines=[]
+DECISION target=(8, 1) file_prior=0.901 | aim=(3, 2) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(3, 2) next_step_proven=True | mode=proven-safe-frontier | score=7.060
+TARGET PROOF [('FACT', ('Safe', (3, 2)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (3, 2)))]
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=False
+pos=(3, 2) tremor=False signal=NONE left=93 proven_mines=[]
+DECISION target=(8, 1) file_prior=0.901 | aim=(3, 3) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(3, 3) next_step_proven=True | mode=proven-safe-frontier | score=8.070
+TARGET PROOF [('FACT', ('Safe', (3, 3)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (3, 3)))]
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=False
+pos=(3, 3) tremor=False signal=NONE left=92 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(4, 3) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(4, 3) next_step_proven=True | mode=proven-safe-frontier | score=7.060
+TARGET PROOF [('FACT', ('Safe', (4, 3)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (4, 3)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(4, 3) tremor=False signal=NONE left=91 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(5, 3) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(5, 3) next_step_proven=True | mode=proven-safe-frontier | score=6.050
+TARGET PROOF [('FACT', ('Safe', (5, 3)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (5, 3)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(5, 3) tremor=True signal=NONE left=90 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(4, 4) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(4, 3) next_step_proven=True | mode=proven-safe-frontier | score=9.070
+TARGET PROOF [('FACT', ('Safe', (4, 4)))]
+NEXT-STEP PROOF [('FACT', ('Visited', (4, 3))), ('RULE', ((('Visited', '?c'),), ('Safe', '?c')), ('Safe', (4, 3)))]
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=False
+pos=(4, 3) tremor=False signal=NONE left=89 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(4, 4) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(4, 4) next_step_proven=True | mode=proven-safe-frontier | score=8.070
+TARGET PROOF [('FACT', ('Safe', (4, 4)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (4, 4)))]
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=False
+pos=(4, 4) tremor=False signal=NONE left=88 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(5, 4) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(5, 4) next_step_proven=True | mode=proven-safe-frontier | score=7.060
+TARGET PROOF [('FACT', ('Safe', (5, 4)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (5, 4)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(5, 4) tremor=False signal=NONE left=87 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(6, 4) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(6, 4) next_step_proven=True | mode=proven-safe-frontier | score=6.050
+TARGET PROOF [('FACT', ('Safe', (6, 4)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (6, 4)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(6, 4) tremor=False signal=NONE left=86 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(7, 4) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(7, 4) next_step_proven=True | mode=proven-safe-frontier | score=5.040
+TARGET PROOF [('FACT', ('Safe', (7, 4)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (7, 4)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(7, 4) tremor=True signal=NONE left=85 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(6, 3) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(6, 4) next_step_proven=True | mode=proven-safe-frontier | score=6.040
+TARGET PROOF [('FACT', ('Safe', (6, 3)))]
+NEXT-STEP PROOF [('FACT', ('Visited', (6, 4))), ('RULE', ((('Visited', '?c'),), ('Safe', '?c')), ('Safe', (6, 4)))]
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=False
+pos=(6, 4) tremor=False signal=NONE left=84 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(6, 3) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(6, 3) next_step_proven=True | mode=proven-safe-frontier | score=5.040
+TARGET PROOF [('FACT', ('Safe', (6, 3)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (6, 3)))]
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=False
+pos=(6, 3) tremor=False signal=NONE left=83 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(6, 2) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(6, 2) next_step_proven=True | mode=proven-safe-frontier | score=4.030
+TARGET PROOF [('FACT', ('Safe', (6, 2)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (6, 2)))]
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=False
+pos=(6, 2) tremor=True signal=NONE left=82 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(7, 3) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(6, 3) next_step_proven=True | mode=proven-safe-frontier | score=5.030
+TARGET PROOF [('FACT', ('Safe', (7, 3)))]
+NEXT-STEP PROOF [('FACT', ('Visited', (6, 3))), ('RULE', ((('Visited', '?c'),), ('Safe', '?c')), ('Safe', (6, 3)))]
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=False
+pos=(6, 3) tremor=False signal=NONE left=81 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(7, 3) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(7, 3) next_step_proven=True | mode=proven-safe-frontier | score=4.030
+TARGET PROOF [('FACT', ('Safe', (7, 3)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (7, 3)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(7, 3) tremor=False signal=NONE left=80 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(8, 3) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(8, 3) next_step_proven=True | mode=proven-safe-frontier | score=3.020
+TARGET PROOF [('FACT', ('Safe', (8, 3)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (8, 3)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(8, 3) tremor=True signal=WEAK left=79 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(7, 2) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(7, 3) next_step_proven=True | mode=proven-safe-frontier | score=4.020
+TARGET PROOF [('FACT', ('Safe', (7, 2)))]
+NEXT-STEP PROOF [('FACT', ('Visited', (7, 3))), ('RULE', ((('Visited', '?c'),), ('Safe', '?c')), ('Safe', (7, 3)))]
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=False
+pos=(7, 3) tremor=False signal=NONE left=78 proven_mines=[(5, 2)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(7, 2) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(7, 2) next_step_proven=True | mode=proven-safe-frontier | score=3.020
+TARGET PROOF [('FACT', ('Safe', (7, 2)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (7, 2)))]
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=False
+pos=(7, 2) tremor=False signal=WEAK left=77 proven_mines=[(5, 2), (8, 4)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(8, 1) mine_risk=0.000 | aim_proven_safe=True proof=resolution refutation | next_step=(8, 2) next_step_proven=True | mode=proven-safe-frontier | score=2.000
+NEXT-STEP PROOF [('FACT', ('Safe', (8, 2)))]
+ACTION ('MOVE', 'N')
+   result=OK alive=True has_file=False
+pos=(8, 2) tremor=False signal=STRONG left=76 proven_mines=[(5, 2), (8, 4)]
+DECISION target=(8, 1) file_prior=0.901 | aim=(8, 1) mine_risk=0.000 | aim_proven_safe=True proof=FOL backward chain | next_step=(8, 1) next_step_proven=True | mode=proven-safe-frontier | score=1.000
+TARGET PROOF [('FACT', ('Safe', (8, 1)))]
+NEXT-STEP PROOF [('FACT', ('Safe', (8, 1)))]
+ACTION ('MOVE', 'W')
+   result=FOUND_FILE alive=True has_file=True
+pos=(8, 1) tremor=False signal=NONE left=75 proven_mines=[(5, 2), (8, 4)]
+returning home over visited cells, 11 steps
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=True
+pos=(8, 2) tremor=False signal=NONE left=74 proven_mines=[(5, 2), (8, 4)]
+returning home over visited cells, 10 steps
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=True
+pos=(7, 2) tremor=False signal=NONE left=73 proven_mines=[(5, 2), (8, 4)]
+returning home over visited cells, 9 steps
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=True
+pos=(6, 2) tremor=True signal=NONE left=72 proven_mines=[(5, 2), (8, 4)]
+returning home over visited cells, 8 steps
+ACTION ('MOVE', 'E')
+   result=OK alive=True has_file=True
+pos=(6, 3) tremor=False signal=NONE left=71 proven_mines=[(5, 2), (8, 4)]
+returning home over visited cells, 7 steps
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=True
+pos=(5, 3) tremor=True signal=NONE left=70 proven_mines=[(5, 2), (8, 4)]
+returning home over visited cells, 6 steps
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=True
+pos=(4, 3) tremor=False signal=NONE left=69 proven_mines=[(5, 2), (8, 4)]
+returning home over visited cells, 5 steps
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=True
+pos=(3, 3) tremor=False signal=NONE left=68 proven_mines=[(5, 2), (8, 4)]
+returning home over visited cells, 4 steps
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=True
+pos=(3, 2) tremor=False signal=NONE left=67 proven_mines=[(5, 2), (8, 4)]
+returning home over visited cells, 3 steps
+ACTION ('MOVE', 'W')
+   result=OK alive=True has_file=True
+pos=(3, 1) tremor=False signal=NONE left=66 proven_mines=[(5, 2), (8, 4)]
+returning home over visited cells, 2 steps
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=True
+pos=(2, 1) tremor=False signal=NONE left=65 proven_mines=[(5, 2), (8, 4)]
+returning home over visited cells, 1 steps
+ACTION ('MOVE', 'S')
+   result=OK alive=True has_file=True
+pos=(1, 1) tremor=False signal=NONE left=64 proven_mines=[(5, 2), (8, 4)]
+at MP with file -> EXTRACT
+ACTION ('EXTRACT',)
+   result=EXTRACTED alive=True has_file=True
+SUMMARY {'map': 'map_B', 'file_extracted': True, 'agent_alive': True, 'actions_used': 37, 'actions_left': 63}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation DEAD DROP – Agent Simulation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">◈</span>
+    <div>
+      <h1>OPERATION DEAD DROP</h1>
+      <p>Logic + ML agent · live replay of the real <code>agent.py</code></p>
+    </div>
+  </div>
+  <div class="map-pick">
+    <label for="mapSel">Sector</label>
+    <select id="mapSel">
+      <option value="map_A">Practice Map A</option>
+      <option value="map_B">Practice Map B</option>
+    </select>
+    <div id="statusPill" class="pill">SEARCHING</div>
+  </div>
+</header>
+
+<section class="pipeline" id="pipeline">
+  <div class="phase" data-p="0"><b>1 · PERCEIVE</b><span>TELL the KB</span></div>
+  <div class="arrow">›</div>
+  <div class="phase" data-p="1"><b>2 · INFER</b><span>Horn + resolution</span></div>
+  <div class="arrow">›</div>
+  <div class="phase" data-p="2"><b>3 · BELIEVE</b><span>ML priors</span></div>
+  <div class="arrow">›</div>
+  <div class="phase" data-p="3"><b>4 · PLAN</b><span>A* + risk cost</span></div>
+  <div class="arrow">›</div>
+  <div class="phase" data-p="4"><b>5 · ACT</b><span>MOVE / EXTRACT</span></div>
+</section>
+<div class="phase-desc" id="phaseDesc"></div>
+
+<main class="layout">
+  <section class="board-col">
+    <div class="board-wrap">
+      <div class="axis-y" id="axisY"></div>
+      <svg id="board" viewBox="0 0 800 800" aria-label="Sector map"></svg>
+      <div class="axis-x" id="axisX"></div>
+    </div>
+    <div class="layers" id="layers">
+      <label><input type="checkbox" data-l="file" checked> File belief</label>
+      <label><input type="checkbox" data-l="mineprior"> Mine prior</label>
+      <label><input type="checkbox" data-l="risk" checked> Risk</label>
+      <label><input type="checkbox" data-l="intel"> Intel reports</label>
+      <label><input type="checkbox" data-l="pings"> SIGINT pings</label>
+      <label><input type="checkbox" data-l="posts"> Listening posts</label>
+      <label><input type="checkbox" data-l="truth"> Reveal truth</label>
+    </div>
+    <div class="legend">
+      <span><i class="sw visited"></i>visited</span>
+      <span><i class="sw safe"></i>proven safe</span>
+      <span><i class="sw mine"></i>proven mine</span>
+      <span><i class="sw fog"></i>unknown</span>
+      <span><b class="tag">≈</b>tremor</span>
+      <span><b class="tag">●●</b>strong signal · <b class="tag">●</b>weak</span>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="tabs" id="tabs">
+      <button class="on" data-t="live">Live reasoning</button>
+      <button data-t="intel">Intel &amp; ML</button>
+      <button data-t="how">How it works</button>
+      <button data-t="log">Step log</button>
+    </div>
+
+    <div class="tab on" id="tab-live">
+      <div class="cards">
+        <div class="card"><h4>Actions left</h4><div class="big" id="left">100</div>
+          <div class="bar"><div id="leftBar"></div></div></div>
+        <div class="card"><h4>Turn</h4><div class="big" id="turn">0/0</div><div class="muted" id="posTxt"></div></div>
+        <div class="card"><h4>Tremor</h4><div class="big" id="tremor">–</div><div class="muted">mine in a neighbour?</div></div>
+        <div class="card"><h4>File signal</h4><div class="big" id="signal">–</div><div class="muted">NONE / WEAK / STRONG</div></div>
+      </div>
+
+      <div class="panel">
+        <h3>Knowledge base <small>(what logic has proven)</small></h3>
+        <div class="kbrow">
+          <div><b id="kbSafe">0</b><span>cells proven safe</span></div>
+          <div><b id="kbMine">0</b><span>mines proven</span></div>
+          <div><b id="kbCand">0</b><span>file candidates</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Decision <small>(agent trace)</small></h3>
+        <div id="decision" class="decision"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Proof of the next step <small>(backward chaining)</small></h3>
+        <ol id="proof" class="proof"></ol>
+      </div>
+    </div>
+
+    <div class="tab" id="tab-intel">
+      <div class="panel">
+        <h3>Report reliability <small>Logistic Regression → P(report accurate)</small></h3>
+        <table id="reports" class="tbl"></table>
+        <p class="muted">Hover a row to find the cell on the map. Reports shift the mine / file log-odds by their reliability.</p>
+      </div>
+      <div class="panel">
+        <h3>Signal → distance <small>Linear Regression on listening posts</small></h3>
+        <table id="posts" class="tbl"></table>
+      </div>
+      <div class="panel">
+        <h3>SIGINT clusters <small>DBSCAN (eps 1.25, min 3)</small></h3>
+        <p class="muted" id="clusterTxt"></p>
+        <p class="muted">Turn on <b>SIGINT pings</b> to see the clusters on the map: coloured = cluster, hollow grey = noise.</p>
+      </div>
+      <div class="panel">
+        <h3>Model quality <small>from ML_REPORT.md</small></h3>
+        <div class="metrics">
+          <div><b>0.819</b><span>ROC-AUC</span></div>
+          <div><b>0.890</b><span>recall @ 0.325</span></div>
+          <div><b>0.723</b><span>accuracy</span></div>
+          <div><b>0.876</b><span>distance R²</span></div>
+        </div>
+        <div class="imgs">
+          <img src="assets/roc_curve.png" alt="ROC curve">
+          <img src="assets/confusion_matrix.png" alt="Confusion matrix">
+        </div>
+      </div>
+    </div>
+
+    <div class="tab" id="tab-how">
+      <div class="panel prose">
+        <h3>The mission</h3>
+        <p>An 8×8 sector hides 3–5 mines and one classified file. The agent starts at Mission Point (1,1), cannot see mines, and must fetch the file and <b>EXTRACT</b> at (1,1) within 100 actions. It only gets two sensor readings per cell: a <b>tremor</b> (a mine is in one of the 4 neighbours) and a <b>file signal</b> (STRONG = 1 away, WEAK = 2 away, NONE = 3+).</p>
+        <h3>Each turn, five phases</h3>
+        <ol>
+          <li><b>Perceive</b> – the percept is converted to facts and clauses and told to the knowledge base (<code>kb.py</code>). No tremor ⇒ all neighbours safe. Tremor ⇒ clause “M(n₁) ∨ M(n₂) ∨ …”. Signal rings become “file is in one of these cells” clauses.</li>
+          <li><b>Infer</b> – Horn forward chaining, unit propagation and resolution refutation derive new facts: which cells are <i>provably</i> safe, which are provably mines, which cells can still hold the file.</li>
+          <li><b>Believe</b> – for undecided cells, ML priors (<code>intel.py</code>) fuse report reliability, SIGINT density and trilateration into <code>file_w</code> and <code>mine_p</code>. Logic always outranks ML.</li>
+          <li><b>Plan</b> – cost = path length + 1.01 × distance to the likeliest file cell + 60 × mine risk. Provably-safe frontier cells are explored first; “calculated-risk mode” is only used if none exist.</li>
+          <li><b>Act</b> – move one cell. After <code>FOUND_FILE</code> the agent BFS-returns over cells it has already survived and calls <code>EXTRACT</code> at MP.</li>
+        </ol>
+        <h3>Reading the map</h3>
+        <ul>
+          <li><b>Amber glow</b> – belief that the file is there, <i>restricted to cells logic has not ruled out</i> and renormalised.</li>
+          <li><b>Teal / green</b> – visited / proven safe. <b>Red ✕</b> – proven mine. Dark fog – unknown.</li>
+          <li><b>Dashed line</b> – current aim (where the agent is heading); <b>★</b> – the target file candidate.</li>
+          <li><b>Reveal truth</b> shows the hidden mines and file (the agent never sees these).</li>
+        </ul>
+        <h3>Keyboard</h3>
+        <p><kbd>Space</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>Home</kbd> restart</p>
+      </div>
+    </div>
+
+    <div class="tab" id="tab-log">
+      <div class="panel"><h3>All turns <small>click a row to jump</small></h3>
+        <div id="logList" class="loglist"></div></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="controls">
+  <button id="btnStart" title="Restart (Home)">⏮</button>
+  <button id="btnPrev" title="Step back (←)">◀</button>
+  <button id="btnPlay" class="primary" title="Play / pause (Space)">▶ Play</button>
+  <button id="btnNext" title="Step forward (→)">▶</button>
+  <button id="btnEnd" title="Jump to end">⏭</button>
+  <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Timeline">
+  <label class="spd">Speed
+    <select id="speed">
+      <option value="0.5">0.5×</option>
+      <option value="1" selected>1×</option>
+      <option value="2">2×</option>
+      <option value="4">4×</option>
+    </select>
+  </label>
+</footer>
+
+<script src="data/replays.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
